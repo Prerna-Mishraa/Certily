@@ -14,8 +14,6 @@
 @source "../src/components/Navbar.tsx";
 @source "../src/components/Footer.tsx";
 @source "../src/components/Section.tsx";
-@source "../src/components/HeroVisual.tsx";
-@source "../src/components/HeroMetrics.tsx";
 @source "../src/components/ui/hover-card.tsx";
 @source "../src/components/ui/dialog.tsx";
 @source "../src/components/ui/gateway-section.tsx";

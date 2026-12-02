@@ -1,108 +1,179 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Play } from "lucide-react";
-import { lazy, Suspense, useState } from "react";
-import { VHeroCard } from "./VHeroCard";
-import { HomeFeatureBar } from "./HomeFeatureBar";
-import campusMapImg from "@/assets/certcia-campus-map.webp";
+import { Award, Clock, Heart } from "lucide-react";
+import type { ReactNode } from "react";
+import { cn } from "@/lib/utils";
+import heroMain from "@/assets/certily/hero-main.png";
+import heroTeens from "@/assets/certily/hero-teens-robot.png";
+import heroKids from "@/assets/certily/hero-kids-floor.png";
+import certifierLogo from "@/assets/certily/certifier-logo.png";
+import { AGE_GROUPS } from "@/lib/certily";
 
-const CampusMap = lazy(() =>
-  import("./CampusMap").then((m) => ({ default: m.CampusMap })),
-);
+const FACTS = [
+  { label: "30 certifications", cls: "border-[#FDB92F]" },
+  { label: "20 hours each", cls: "border-[#14B8A6]" },
+  { label: "Live classes + real project", cls: "border-[#2F6BFF]" },
+];
 
-function HeroMapFallback() {
+function FloatCard({
+  icon,
+  iconBg,
+  title,
+  subtitle,
+  className,
+}: {
+  icon: ReactNode;
+  iconBg: string;
+  title: string;
+  subtitle: string;
+  className?: string;
+}) {
   return (
-    <img
-      src={campusMapImg}
-      alt="Certcia AI Campus map with learning buildings"
-      width={1536}
-      height={1024}
-      fetchPriority="high"
-      decoding="async"
-      className="relative z-0 block h-auto w-full select-none"
-      style={{
-        maskImage: "radial-gradient(50% 50% at 50% 50%, black 95%, transparent 100%)",
-        WebkitMaskImage: "radial-gradient(50% 50% at 50% 50%, black 95%, transparent 100%)",
-      }}
-      draggable={false}
-    />
+    <div
+      className={cn(
+        "absolute z-20 flex items-center gap-2.5 whitespace-nowrap rounded-2xl bg-white px-3 py-2.5 shadow-[0_16px_40px_-14px_rgba(15,21,51,0.28)] sm:gap-3 sm:px-4 sm:py-3",
+        className,
+      )}
+    >
+      <span className={cn("flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-white sm:h-10 sm:w-10", iconBg)}>
+        {icon}
+      </span>
+      <span className="leading-tight">
+        <span className="block text-[12px] font-bold text-[#0D0C1D] sm:text-[13px]">{title}</span>
+        <span className="block text-[11px] text-[#5A5872] sm:text-xs">{subtitle}</span>
+      </span>
+    </div>
   );
 }
 
 export function HeroSection() {
-  const [mapReady, setMapReady] = useState(false);
-
   return (
-    <>
-      <section
-        data-v-section="hero"
-        className="relative overflow-visible bg-[#EEEEF8] pb-6 pt-16 sm:pt-20 md:pt-24 lg:pt-28 xl:pt-32"
-      >
-        <div className="pointer-events-none absolute left-1/4 top-0 -z-0 h-96 w-96 -translate-x-1/2 rounded-full bg-[#5B4CF5]/10 blur-3xl" />
-        <div className="pointer-events-none absolute right-10 top-20 -z-0 h-80 w-80 rounded-full bg-[#4CD1B0]/10 blur-3xl" />
-        <div className="pointer-events-none absolute inset-0 grid-bg opacity-[0.07]" />
+    <section
+      data-v-section="hero"
+      className="relative overflow-hidden bg-white pb-16 pt-24 sm:pt-28 lg:pb-24 lg:pt-32"
+    >
+      {/* soft background glows */}
+      <div className="pointer-events-none absolute -right-24 top-10 h-96 w-96 rounded-full bg-[#7C6FF7]/15 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-24 -left-24 h-96 w-96 rounded-full bg-[#FDB92F]/15 blur-3xl" />
 
-        <div className="relative mx-auto max-w-[94rem] px-4 sm:px-6 lg:px-8">
-          <div className="grid items-center gap-8 overflow-visible lg:grid-cols-12 lg:gap-8 xl:gap-10">
-            <div className="flex flex-col items-start justify-center pb-6 pt-0 text-left lg:col-span-5 lg:pb-10 xl:col-span-5">
-              <h1 className="font-display text-3xl font-bold leading-[1.12] tracking-[-0.03em] text-[#0F1533] sm:text-4xl lg:text-[2.75rem] xl:text-[3.35rem]">
-                <span className="block">Real skills Real impact</span>
-                <span className="mt-1 block text-[#5B4CF5] sm:mt-1.5">
-                  Built for the future
-                </span>
-              </h1>
+      <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:gap-8">
+        {/* LEFT */}
+        <div>
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#E4E2F0] bg-white py-1.5 pl-1.5 pr-4 shadow-sm">
+            <span className="rounded-full bg-gradient-to-r from-[#FF6B4A] via-[#C026D3] to-[#5B4CF5] px-3 py-1 text-[11px] font-bold text-white">
+              Skill-based academy
+            </span>
+            <span className="text-xs font-semibold text-[#0D0C1D]">Nursery → Professionals</span>
+          </div>
 
-              <p className="mt-4 max-w-lg text-base leading-relaxed text-[#5A607A] sm:mt-5 sm:text-lg lg:text-[1.05rem]">
-                Certcia is your AI-powered campus for learning, building, and
-                growing. Explore pathways, build real projects, and earn
-                credentials that matter.
-              </p>
+          <h1 className="mt-6 font-display text-4xl font-extrabold leading-[1.08] tracking-tight text-[#0D0C1D] sm:text-5xl xl:text-[3.6rem]">
+            Real AI & coding{" "}
+            <span className="bg-gradient-to-r from-[#F43F5E] via-[#8B5CF6] to-[#3B82F6] bg-clip-text text-transparent">
+              skills
+            </span>{" "}
+            for every age, from Nursery to Professionals
+          </h1>
 
-              <div className="mt-6 flex flex-wrap items-center gap-3 sm:mt-7">
-                <Link
-                  to="/learning"
-                  className="group inline-flex h-12 items-center gap-2.5 rounded-full bg-[#5B4CF5] px-7 text-base font-bold text-white shadow-[0_8px_28px_-8px_rgba(91,76,245,0.55)] transition-all hover:scale-[1.03] hover:bg-[#4A3BE0] hover:shadow-[0_16px_40px_-8px_rgba(91,76,245,0.60)] active:scale-[0.98]"
-                >
-                  Explore Pathways
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                </Link>
+          <p className="mt-6 max-w-xl text-base leading-relaxed text-[#5A5872] sm:text-lg">
+            Certily is a skill-based academy. Learners build real AI, coding and data skills in live classes,
+            make a real project, and earn a{" "}
+            <strong className="font-semibold text-[#0D0C1D]">verifiable certificate issued via Certifier</strong>,
+            with a <strong className="font-semibold text-[#0D0C1D]">Personalised Tutor</strong> supporting them at
+            their own pace.
+          </p>
 
-                <button
-                  type="button"
-                  onClick={() =>
-                    (document.getElementById("meet-neo") ?? document.getElementById("meet-v"))?.scrollIntoView({ behavior: "smooth" })
-                  }
-                  className="inline-flex h-12 items-center gap-2.5 rounded-full border border-[#D8D6EE] bg-white px-6 text-base font-semibold text-[#5A5872] shadow-xs transition-all hover:border-[#5B4CF5]/40 hover:text-[#5B4CF5] active:scale-[0.98]"
-                >
-                  Meet NEO
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#5B4CF5]/10 text-[#5B4CF5]">
-                    <Play className="h-3 w-3 fill-[#5B4CF5]" />
-                  </span>
-                </button>
-              </div>
+          <p className="mt-6 text-[11px] font-bold uppercase tracking-[0.14em] text-[#5A5872]">6 age groups</p>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {AGE_GROUPS.map((g) => (
+              <span key={g.label} className={cn("rounded-full px-3.5 py-1.5 text-xs font-bold", g.cls)}>
+                {g.label}
+              </span>
+            ))}
+          </div>
 
-              <div className="mt-6 w-full max-w-lg sm:mt-7">
-                <VHeroCard />
-              </div>
-            </div>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {FACTS.map((f) => (
+              <span
+                key={f.label}
+                className={cn(
+                  "rounded-full border-[1.5px] bg-white px-3.5 py-1.5 text-xs font-bold text-[#0D0C1D]",
+                  f.cls,
+                )}
+              >
+                {f.label}
+              </span>
+            ))}
+          </div>
 
-            <div
-              id="campus-map"
-              className="w-full min-w-0 overflow-visible origin-center transition-transform lg:col-span-7 lg:scale-[1.08] xl:col-span-7 xl:scale-[1.12]"
-              onPointerEnter={() => setMapReady(true)}
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link
+              to="/learning/select"
+              className="inline-flex h-12 items-center rounded-full bg-[#5B4CF5] px-7 text-sm font-bold text-white shadow-[0_12px_30px_-12px_rgba(91,76,245,0.6)] transition-all hover:bg-[#4A3BE8]"
             >
-              {mapReady ? (
-                <Suspense fallback={<HeroMapFallback />}>
-                  <CampusMap embedded presentation="hero" showGuide={false} />
-                </Suspense>
-              ) : (
-                <HeroMapFallback />
-              )}
-            </div>
+              Find the right certification
+            </Link>
+            <Link
+              to="/certcia-way"
+              className="inline-flex h-12 items-center rounded-full border border-[#E4E2F0] bg-white px-7 text-sm font-bold text-[#0D0C1D] transition-colors hover:bg-[#F7F8FC]"
+            >
+              See how it works
+            </Link>
+          </div>
+
+          <div className="mt-8 inline-flex items-center gap-3 rounded-xl bg-[#0F0E1A] px-4 py-2.5">
+            <span className="text-[9px] font-semibold uppercase leading-tight tracking-[0.12em] text-white/80">
+              Certificates
+              <br />
+              issued via
+            </span>
+            <img src={certifierLogo} alt="Certifier" className="h-4 w-auto" />
           </div>
         </div>
-      </section>
 
-      <HomeFeatureBar />
-    </>
+        {/* RIGHT: photo collage */}
+        <div className="relative mx-auto aspect-[10/11] w-full max-w-[540px]">
+          <img
+            src={heroMain}
+            alt="Mother and daughter learning to code together"
+            fetchPriority="high"
+            decoding="async"
+            className="absolute left-[12%] top-[14%] z-0 h-[66%] w-[72%] rounded-[28px] object-cover shadow-[0_24px_60px_-24px_rgba(15,21,51,0.35)]"
+          />
+          <img
+            src={heroTeens}
+            alt="Teens building a robot car"
+            loading="lazy"
+            className="absolute right-0 top-[7%] z-10 aspect-[4/3] w-[36%] rounded-2xl border-4 border-white object-cover shadow-[0_16px_40px_-14px_rgba(15,21,51,0.3)]"
+          />
+          <img
+            src={heroKids}
+            alt="Young children learning on a coding floor mat"
+            loading="lazy"
+            className="absolute bottom-[3%] left-[3%] z-10 aspect-[4/3] w-[38%] rounded-2xl border-4 border-white object-cover shadow-[0_16px_40px_-14px_rgba(15,21,51,0.3)]"
+          />
+
+          <FloatCard
+            className="left-[-3%] top-[10%]"
+            iconBg="bg-[#7C3AED]"
+            icon={<Award className="h-5 w-5" />}
+            title="Certificate via Certifier"
+            subtitle="Verifiable & shareable"
+          />
+          <FloatCard
+            className="bottom-[20%] right-[-2%]"
+            iconBg="bg-[#F0522D]"
+            icon={<Heart className="h-5 w-5" />}
+            title="Personalised Tutor"
+            subtitle="Adapts to their pace"
+          />
+          <FloatCard
+            className="bottom-[3%] right-[6%]"
+            iconBg="bg-[#0F8F7A]"
+            icon={<Clock className="h-5 w-5" />}
+            title="20 hours · 6 weeks"
+            subtitle="Live classes + project"
+          />
+        </div>
+      </div>
+    </section>
   );
 }

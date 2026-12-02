@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { lazy, Suspense } from "react";
 import { HeroSection } from "@/components/campus/HeroSection";
+import { StatsBand } from "@/components/campus/StatsBand";
 import { DeferredMount } from "@/components/seo/DeferredMount";
 import { pageHead } from "@/lib/seo";
 
@@ -119,8 +120,8 @@ function Home() {
   return (
     <div className="overflow-x-hidden bg-[#F7F8FC]">
       <HeroSection />
+      <StatsBand />
       <Suspense fallback={null}>
-        <BoardStrip />
         <PathwayBannersSection previewLimit={4} />
         <CampusExploreSection />
       </Suspense>
