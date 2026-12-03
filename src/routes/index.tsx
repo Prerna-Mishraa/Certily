@@ -2,6 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { lazy, Suspense } from "react";
 import { HeroSection } from "@/components/campus/HeroSection";
 import { StatsBand } from "@/components/campus/StatsBand";
+import { IdeaSection } from "@/components/campus/IdeaSection";
+import { AgeGroupsSection } from "@/components/campus/AgeGroupsSection";
 import { DeferredMount } from "@/components/seo/DeferredMount";
 import { pageHead } from "@/lib/seo";
 
@@ -121,10 +123,11 @@ function Home() {
     <div className="overflow-x-hidden bg-[#F7F8FC]">
       <HeroSection />
       <StatsBand />
-      <Suspense fallback={null}>
-        <PathwayBannersSection previewLimit={4} />
-        <CampusExploreSection />
-      </Suspense>
+<IdeaSection />
+<AgeGroupsSection />
+<Suspense fallback={null}>
+  <CampusExploreSection />
+</Suspense>
       <Suspense fallback={<div className="min-h-screen bg-[#EEEEF8]" aria-hidden />}>
         <VMentorSection />
         <HomeStatsSection />
