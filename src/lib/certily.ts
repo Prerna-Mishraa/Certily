@@ -54,3 +54,52 @@ export const AGE_CARDS = [
     tags: ["AI literacy", "Prompt design", "No-code automation", "AI product & risk"],
     accent: "#0F5C4A", ink: "#0F5C4A", tint: "#DDEFE9", badgeText: "#FFFFFF" },
 ];
+
+export const STEPS = [
+  {
+    num: "1",
+    title: "Choose an age group & skill",
+    body: "Pick from six age groups and five certifications in each. Start with one, or plan a pathway.",
+    color: "#C2410C",
+    showChips: true,
+  },
+  {
+    num: "2",
+    title: "Learn live for 6 weeks",
+    body: "Three 45-minute live classes a week, short self-paced practice, and a Personalised Tutor adapting to your pace.",
+    color: "#2F54EB",
+    showChips: false,
+  },
+  {
+    num: "3",
+    title: "Build a project, earn a certificate",
+    body: "Make and present a real artefact. Pass, and get a verifiable certificate issued via Certifier.",
+    color: "#7C3AED",
+    showChips: false,
+  },
+];
+
+export const JOURNEY = [
+  { id: "pre-elementary", label: "Pre-elementary", grade: "Nursery–K-2", color: "#FF6B4A", text: "#FFFFFF",
+    skills: ["Patterns & sequencing", "Block coding", "Digital safety", "AI awareness"] },
+  { id: "elementary", label: "Elementary", grade: "Grades 3-5", color: "#FDB92F", text: "#3B2A00",
+    skills: ["Coding games", "Data detective", "Robotics & sensors", "Responsible GenAI"] },
+  { id: "middle", label: "Middle School", grade: "Grades 6-8", color: "#14B8A6", text: "#FFFFFF",
+    skills: ["Python", "Data literacy", "How AI works", "Cyber safety"] },
+  { id: "high", label: "High School", grade: "Grades 9-12", color: "#2F6BFF", text: "#FFFFFF",
+    skills: ["Software engineering", "Machine learning", "Generative AI", "Data science"] },
+  { id: "college", label: "College & Uni", grade: "Postsecondary", color: "#8B5CF6", text: "#FFFFFF",
+    skills: ["ML foundations", "Data engineering", "Deep learning", "AI governance"] },
+  { id: "professional", label: "Professional", grade: "Adults, leaders & educators", color: "#0F5C4A", text: "#FFFFFF",
+    skills: ["AI literacy", "Prompt design", "No-code automation", "AI product & risk"] },
+];
+
+export const MAKES = [
+  { badge: "Pre-elementary · P1", caption: "Picture algorithm", color: "#FF6B4A", text: "#FFFFFF" },
+  { badge: "Elementary · E1", caption: "Block-coded game", color: "#FDB92F", text: "#3B2A00" },
+  { badge: "Middle School · M2", caption: "Data story & chart", color: "#14B8A6", text: "#FFFFFF" },
+  { badge: "Middle/High · M4, E3", caption: "Sensor prototype", color: "#14B8A6", text: "#FFFFFF" },
+  { badge: "High School · H5", caption: "Capstone defence", color: "#2F6BFF", text: "#FFFFFF" },
+  { badge: "Professional · P8", caption: "AI workflow & SOP", color: "#0F5C4A", text: "#FFFFFF" },
+];
+

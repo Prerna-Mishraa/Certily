@@ -4,6 +4,9 @@ import { HeroSection } from "@/components/campus/HeroSection";
 import { StatsBand } from "@/components/campus/StatsBand";
 import { IdeaSection } from "@/components/campus/IdeaSection";
 import { AgeGroupsSection } from "@/components/campus/AgeGroupsSection";
+import { HowItWorksSection } from "@/components/campus/HowItWorksSection";
+import { SkillsJourneySection } from "@/components/campus/SkillsJourneySection";
+import { WhatTheyMakeSection } from "@/components/campus/WhatTheyMakeSection";
 import { DeferredMount } from "@/components/seo/DeferredMount";
 import { pageHead } from "@/lib/seo";
 
@@ -125,9 +128,9 @@ function Home() {
       <StatsBand />
 <IdeaSection />
 <AgeGroupsSection />
-<Suspense fallback={null}>
-  <CampusExploreSection />
-</Suspense>
+<HowItWorksSection />
+<SkillsJourneySection />
+<WhatTheyMakeSection />
       <Suspense fallback={<div className="min-h-screen bg-[#EEEEF8]" aria-hidden />}>
         <VMentorSection />
         <HomeStatsSection />
