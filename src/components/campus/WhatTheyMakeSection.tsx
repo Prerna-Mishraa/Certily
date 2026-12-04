@@ -1,19 +1,13 @@
 import { MAKES } from "@/lib/certily";
-import { getPathwayThumbnail } from "@/lib/pathways";
-import heroKids from "@/assets/certily/hero-kids-floor.png";
-import heroMain from "@/assets/certily/hero-main.png";
-import heroTeens from "@/assets/certily/hero-teens-robot.png";
 import stepChoose from "@/assets/certily/step-1-choose.png";
+import pictureAlgorithm from "@/assets/certily/make-picture-algorithm.png";
+import dataStory from "@/assets/certily/make-data-story.png";
+import sensorPrototype from "@/assets/certily/make-sensor-prototype.png";
+import capstoneDefence from "@/assets/certily/make-capstone-defence.png";
+import aiWorkflow from "@/assets/certily/make-ai-workflow.png";
 
-// Stand-in photos, in the same order as MAKES. Swap for the real ones when ready.
-const MAKE_IMAGES = [
-  heroKids,
-  stepChoose,
-  heroMain,
-  heroTeens,
-  getPathwayThumbnail("high"),
-  getPathwayThumbnail("professional"),
-];
+// Same order as MAKES in src/lib/certily.ts
+const MAKE_IMAGES = [pictureAlgorithm, stepChoose, dataStory, sensorPrototype, capstoneDefence, aiWorkflow];
 
 export function WhatTheyMakeSection() {
   return (

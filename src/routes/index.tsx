@@ -7,6 +7,9 @@ import { AgeGroupsSection } from "@/components/campus/AgeGroupsSection";
 import { HowItWorksSection } from "@/components/campus/HowItWorksSection";
 import { SkillsJourneySection } from "@/components/campus/SkillsJourneySection";
 import { WhatTheyMakeSection } from "@/components/campus/WhatTheyMakeSection";
+import { CertifierSection } from "@/components/campus/CertifierSection";
+import { TutorSection } from "@/components/campus/TutorSection";
+import { WhyCertilySection } from "@/components/campus/WhyCertilySection";
 import { DeferredMount } from "@/components/seo/DeferredMount";
 import { pageHead } from "@/lib/seo";
 
@@ -126,11 +129,14 @@ function Home() {
     <div className="overflow-x-hidden bg-[#F7F8FC]">
       <HeroSection />
       <StatsBand />
-<IdeaSection />
-<AgeGroupsSection />
-<HowItWorksSection />
-<SkillsJourneySection />
-<WhatTheyMakeSection />
+      <IdeaSection />
+     <AgeGroupsSection />
+     <HowItWorksSection />
+     <SkillsJourneySection />
+     <WhatTheyMakeSection />
+     <CertifierSection />
+     <TutorSection />
+     <WhyCertilySection />
       <Suspense fallback={<div className="min-h-screen bg-[#EEEEF8]" aria-hidden />}>
         <VMentorSection />
         <HomeStatsSection />
