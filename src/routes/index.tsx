@@ -13,6 +13,7 @@ import { WhyCertilySection } from "@/components/campus/WhyCertilySection";
 import { HoursSection } from "@/components/campus/HoursSection";
 import { SafetySection } from "@/components/campus/SafetySection";
 import { PackagesSection } from "@/components/campus/PackagesSection";
+import { FrameworksSection } from "@/components/campus/FrameworksSection";
 import { DeferredMount } from "@/components/seo/DeferredMount";
 import { pageHead } from "@/lib/seo";
 
@@ -143,6 +144,7 @@ function Home() {
      <HoursSection />
     <SafetySection />
     <PackagesSection />
+    <FrameworksSection />
       <Suspense fallback={<div className="min-h-screen bg-[#EEEEF8]" aria-hidden />}>
         <VMentorSection />
         <HomeStatsSection />
