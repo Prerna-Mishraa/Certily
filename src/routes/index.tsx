@@ -10,6 +10,9 @@ import { WhatTheyMakeSection } from "@/components/campus/WhatTheyMakeSection";
 import { CertifierSection } from "@/components/campus/CertifierSection";
 import { TutorSection } from "@/components/campus/TutorSection";
 import { WhyCertilySection } from "@/components/campus/WhyCertilySection";
+import { HoursSection } from "@/components/campus/HoursSection";
+import { SafetySection } from "@/components/campus/SafetySection";
+import { PackagesSection } from "@/components/campus/PackagesSection";
 import { DeferredMount } from "@/components/seo/DeferredMount";
 import { pageHead } from "@/lib/seo";
 
@@ -137,6 +140,9 @@ function Home() {
      <CertifierSection />
      <TutorSection />
      <WhyCertilySection />
+     <HoursSection />
+    <SafetySection />
+    <PackagesSection />
       <Suspense fallback={<div className="min-h-screen bg-[#EEEEF8]" aria-hidden />}>
         <VMentorSection />
         <HomeStatsSection />
