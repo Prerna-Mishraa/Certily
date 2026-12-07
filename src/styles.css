@@ -391,3 +391,22 @@
 }
 
 
+/* Footer layout: brand column + four link columns */
+.footer-grid {
+  display: grid;
+  gap: 2.5rem 2rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.footer-grid > :first-child {
+  grid-column: 1 / -1;
+}
+@media (min-width: 64rem) {
+  .footer-grid {
+    grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr;
+  }
+  .footer-grid > :first-child {
+    grid-column: auto;
+  }
+}
+
+

@@ -1,170 +1,177 @@
-import { useRef } from "react";
 import { Link } from "@tanstack/react-router";
-import { motion, type Variants, useScroll, useTransform } from "framer-motion";
-import { cn } from "@/lib/utils";
-import certLogo from "@/assets/logo/certicialogo.webp";
-import { Linkedin, Youtube, Facebook, Instagram, Mail, MapPin } from "lucide-react";
+import logoImg from "@/assets/certily/logo.png";
+import certifierLogo from "@/assets/certily/certifier-logo.png";
 
-interface FooterColumn {
-  heading: string;
-  links: { text: string; url: string }[];
-}
-
-const defaultColumns: FooterColumn[] = [
-  {
-    heading: "Platform",
-    links: [
-      { text: "Why Certcia", url: "/certcia-way" },
-      { text: "Explore Pathways", url: "/learning" },
-      { text: "Enterprise solutions", url: "/for-enterprises" },
-    ],
-  },
-  {
-    heading: "Company",
-    links: [
-      { text: "Latest News", url: "/news" },
-      { text: "About", url: "/about" },
-    ],
-  },
-  {
-    heading: "Support",
-    links: [
-      { text: "Help Center", url: "/faqs" },
-      { text: "Contact", url: "/contact" },
-    ],
-  },
-  {
-    heading: "Legal",
-    links: [
-      { text: "Privacy Policy", url: "/privacy-policy" },
-      { text: "Terms of Service", url: "/terms-and-conditions" },
-      { text: "Cookie Policy", url: "/cookies" },
-    ],
-  },
+// Age-group links open the learning page on that stage (same as the home page cards).
+const AGE_LINKS = [
+  { text: "Pre-elementary", stage: "pre-elementary", dot: "#FF6B4A" },
+  { text: "Elementary", stage: "elementary", dot: "#FDB92F" },
+  { text: "Middle School", stage: "middle", dot: "#14B8A6" },
+  { text: "High School", stage: "high", dot: "#2F6BFF" },
+  { text: "College & Universities", stage: "college", dot: "#8B5CF6" },
+  { text: "Professionals", stage: "professional", dot: "#34D399" },
 ];
 
-const containerVariants: Variants = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.1, delayChildren: 0.05 } },
-};
+// Temporary targets map to existing pages. Change "to" when the new routes exist.
+const LEARN_LINKS: { text: string; to: any }[] = [
+  { text: "All certifications", to: "/learning" },
+  { text: "Skills & pathways", to: "/learning" },
+  { text: "How it works", to: "/certcia-way" },
+  { text: "Personalised Tutor", to: "/certcia-way" },
+  { text: "Packages & enrol", to: "/learning/select" },
+];
 
-const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.5, ease: "easeOut" },
-  },
-};
+const TRUST_LINKS: { text: string; to: any }[] = [
+  { text: "Certificates via Certifier", to: "/certcia-way" },
+  { text: "Safety & responsible AI", to: "/about" },
+  { text: "Curriculum alignment", to: "/learning" },
+  { text: "For educators", to: "/for-enterprises" },
+  { text: "Schools & organisations", to: "/for-enterprises" },
+];
+
+const COMPANY_LINKS: { text: string; to: any }[] = [
+  { text: "About", to: "/about" },
+  { text: "FAQ", to: "/faqs" },
+  { text: "Contact", to: "/contact" },
+];
+
+const LEGAL_LINKS: { text: string; to: any }[] = [
+  { text: "Privacy", to: "/privacy-policy" },
+  { text: "Terms", to: "/terms-and-conditions" },
+  { text: "Cookies", to: "/cookies" },
+];
+
+const LINK_CLASS = "text-[13px] text-white/70 transition-colors hover:text-white";
+const HEADING_CLASS = "text-[13px] font-semibold text-white";
 
 export function Footer() {
-  const brandName = "Certcia";
-  const copyright = `© ${new Date().getFullYear()} Certcia AI Campus`;
-
   return (
-    <footer className="relative w-full overflow-hidden bg-[#0A0914] px-8 pt-16 text-white">
-      {/* Decorative Top Gradient Border */}
-      <div className="absolute top-0 inset-x-0 h-[1px] w-full bg-gradient-to-r from-transparent via-[#5B4CF5]/40 to-transparent"></div>
-
-      <motion.div
-        variants={containerVariants}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true }}
-        className="mx-auto grid max-w-7xl w-full grid-cols-1 gap-12 md:grid-cols-12 items-start text-sm text-white/50 z-10 relative"
-      >
-        <motion.div variants={itemVariants} className="md:col-span-5 lg:col-span-4 flex flex-col space-y-6">
-          <div className="flex">
-            <a href="/" className="inline-block rounded-xl bg-white px-4 py-2 transition-transform hover:scale-105 shadow-[0_8px_32px_rgba(91,76,245,0.15)]">
+    <footer style={{ backgroundColor: "#121032" }} className="text-white">
+      <div className="mx-auto max-w-7xl px-4 pb-8 pt-14 sm:px-6">
+        <div className="footer-grid">
+          {/* Brand */}
+          <div>
+            <Link to="/" aria-label="Certily home" className="inline-flex items-center gap-2.5">
               <img
-                src={certLogo}
-                alt="Certcia Logo"
-                width={140}
-                height={30}
-                loading="lazy"
+                src={logoImg}
+                alt=""
+                width={36}
+                height={36}
                 decoding="async"
-                className="h-8 w-auto object-contain"
+                className="h-9 w-9 rounded-[10px] object-cover"
               />
-            </a>
-          </div>
-
-          <div className="flex flex-col gap-3 text-sm text-white/50">
-            <a href="mailto:letsconnect@certcia.com" className="flex items-center gap-2 hover:text-white/80 transition-colors cursor-pointer">
-              <Mail className="h-4 w-4 text-[#5B4CF5]" />
-              <span>letsconnect@certcia.com</span>
-            </a>
-            <div className="flex items-center gap-2 hover:text-white/80 transition-colors cursor-pointer">
-              <MapPin className="h-4 w-4 text-[#5B4CF5]" />
-              <span>San Francisco, CA</span>
+              <span className="font-display text-[22px] font-extrabold">Certily</span>
+            </Link>
+            <p className="mt-4 max-w-xs text-[13px] leading-relaxed text-white/70">
+              A skill-based AI and coding academy for every age. Live classes, real projects, certificates issued via
+              Certifier and a Personalised Tutor.
+            </p>
+            <div className="mt-5 inline-flex items-center gap-3 rounded-lg border border-white/10 bg-white/5 px-3 py-2">
+              <span className="text-[8px] font-semibold uppercase leading-tight tracking-[0.12em] text-white/80">
+                Certificates
+                <br />
+                issued via
+              </span>
+              <img src={certifierLogo} alt="Certifier" className="h-3.5 w-auto" />
+            </div>
+            <div className="mt-3">
+              <span
+                className="inline-block rounded-md px-2 py-1 text-[10px] font-bold"
+                style={{ backgroundColor: "#FFF3C4", border: "1px dashed #E2B93B", color: "#7A5A00" }}
+              >
+                PLACEHOLDER: email · phone · address
+              </span>
             </div>
           </div>
 
-          <div className="flex items-center gap-4">
-            {[
-              { icon: Linkedin, url: "https://www.linkedin.com/company/certcia-ai" },
-              { icon: Facebook, url: "https://www.facebook.com/profile.php?id=61595338161527" },
-              { icon: Youtube, url: "https://www.youtube.com/@certciai" },
-              { icon: Instagram, url: "https://www.instagram.com/certciai/" },
-            ].map((social, i) => (
-              <a
-                key={i}
-                href={social.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group relative flex h-10 w-10 items-center justify-center rounded-full bg-white/5 border border-white/10 text-white/60 transition-all hover:border-[#5B4CF5] hover:bg-[#5B4CF5] hover:text-white hover:-translate-y-1 hover:shadow-[0_4px_20px_rgba(91,76,245,0.4)]"
-                aria-label="Social"
-              >
-                <social.icon className="h-4 w-4 transition-transform group-hover:scale-110" />
-              </a>
-            ))}
+          {/* Who is learning? */}
+          <div>
+            <p className={HEADING_CLASS}>Who is learning?</p>
+            <ul className="mt-4 space-y-2.5">
+              {AGE_LINKS.map((a) => (
+                <li key={a.text}>
+                  <Link
+                    to="/learning"
+                    search={{ stage: a.stage }}
+                    hash="courses-section"
+                    className={`${LINK_CLASS} inline-flex items-center gap-2.5`}
+                  >
+                    <span
+                      aria-hidden
+                      className="h-2 w-2 shrink-0 rounded-full"
+                      style={{ backgroundColor: a.dot }}
+                    />
+                    {a.text}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
 
-          <div className="pt-2 text-sm text-white/40">{copyright}. All rights reserved.</div>
-        </motion.div>
+          {/* Learn */}
+          <div>
+            <p className={HEADING_CLASS}>Learn</p>
+            <ul className="mt-4 space-y-2.5">
+              {LEARN_LINKS.map((l) => (
+                <li key={l.text}>
+                  <Link to={l.to} className={LINK_CLASS}>
+                    {l.text}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-        <div className="md:col-span-7 lg:col-span-8 grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-8 w-full pt-2">
-          {defaultColumns.map((col, ci) => (
-            <motion.div
-              key={ci}
-              variants={itemVariants}
-              className="flex w-full flex-col justify-start space-y-6"
-            >
-              <p className="font-bold uppercase tracking-[0.2em] text-white/90">
-                {col.heading}
-              </p>
-              <ul className="list-none space-y-4 text-white/60 transition-colors">
-                {col.links.map((link, li) => (
-                  <li key={li} className="list-none">
-                    <a
-                      className="transition-colors hover:text-white flex items-center gap-2 group cursor-pointer"
-                      href={link.url}
-                    >
-                      <span className="transition-transform duration-300 group-hover:translate-x-1">{link.text}</span>
-                    </a>
-                  </li>
+          {/* Trust */}
+          <div>
+            <p className={HEADING_CLASS}>Trust</p>
+            <ul className="mt-4 space-y-2.5">
+              {TRUST_LINKS.map((l) => (
+                <li key={l.text}>
+                  <Link to={l.to} className={LINK_CLASS}>
+                    {l.text}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Company */}
+          <div>
+            <p className={HEADING_CLASS}>Company</p>
+            <ul className="mt-4 space-y-2.5">
+              {COMPANY_LINKS.map((l) => (
+                <li key={l.text}>
+                  <Link to={l.to} className={LINK_CLASS}>
+                    {l.text}
+                  </Link>
+                </li>
+              ))}
+              <li className="text-[13px] text-white/70">
+                {LEGAL_LINKS.map((l, i) => (
+                  <span key={l.text}>
+                    {i > 0 && <span aria-hidden> · </span>}
+                    <Link to={l.to} className="transition-colors hover:text-white">
+                      {l.text}
+                    </Link>
+                  </span>
                 ))}
-              </ul>
-            </motion.div>
-          ))}
+              </li>
+            </ul>
+          </div>
         </div>
-      </motion.div>
 
-      <motion.div className="pointer-events-none inset-x-0 mt-16 mb-8 flex justify-center overflow-hidden">
-        <motion.p
-          initial={{ y: 100, opacity: 0 }}
-          whileInView={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          viewport={{ once: false, amount: 0 }}
-          style={{
-            fontSize: "clamp(5rem, 18vw, 16rem)",
-            lineHeight: 0.8,
-            WebkitTextStroke: "2px rgba(255, 255, 255, 0.9)",
-          }}
-          className="text-center font-display font-bold tracking-tight text-transparent relative z-0 pb-4"
-        >
-          {brandName}
-        </motion.p>
-      </motion.div>
+        <div className="mt-10 flex flex-col gap-2 border-t border-white/10 pt-6 text-xs text-white/60 sm:flex-row sm:items-center sm:justify-between">
+          <p>© Certily. All rights reserved.</p>
+          <p>Curriculum coverage mapping is not a formal equivalency claim.</p>
+        </div>
+      </div>
+
+      <div
+        aria-hidden
+        className="h-1"
+        style={{ background: "linear-gradient(90deg,#FF6B4A,#FDB92F,#14B8A6,#2F6BFF,#8B5CF6)" }}
+      />
     </footer>
   );
 }
