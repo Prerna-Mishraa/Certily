@@ -14,6 +14,8 @@ import { HoursSection } from "@/components/campus/HoursSection";
 import { SafetySection } from "@/components/campus/SafetySection";
 import { PackagesSection } from "@/components/campus/PackagesSection";
 import { FrameworksSection } from "@/components/campus/FrameworksSection";
+import { FaqSection } from "@/components/campus/FaqSection";
+import { CtaBanner } from "@/components/campus/CtaBanner";
 import { DeferredMount } from "@/components/seo/DeferredMount";
 import { pageHead } from "@/lib/seo";
 
@@ -145,10 +147,10 @@ function Home() {
     <SafetySection />
     <PackagesSection />
     <FrameworksSection />
+    <FaqSection />
+    <CtaBanner />
       <Suspense fallback={<div className="min-h-screen bg-[#EEEEF8]" aria-hidden />}>
-        <VMentorSection />
-        <HomeStatsSection />
-        <TrustLogosMarquee />
+        
       </Suspense>
     </div>
   );

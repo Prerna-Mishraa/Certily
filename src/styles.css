@@ -375,3 +375,19 @@
     transform-origin: center;
   }
 }
+
+
+/* Home: FAQ section layout (heading column + questions column) */
+.faq-layout {
+  display: grid;
+  gap: 2rem;
+  align-items: start;
+}
+@media (min-width: 64rem) {
+  .faq-layout {
+    grid-template-columns: 1fr 1.5fr;
+    gap: 3rem;
+  }
+}
+
+
