@@ -52,7 +52,7 @@ export function Navbar() {
     <header className="fixed inset-x-0 top-0 z-50 border-b border-[#E4E2F0] bg-white/95 backdrop-blur-md">
       <div className="mx-auto flex h-[68px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
         {/* Logo */}
-<Link to="/" aria-label="Certily home" className="flex shrink-0 items-center gap-2.5">
+<Link to="/" aria-label="Certcia home" className="flex shrink-0 items-center gap-2.5">
   <img
     src={logoImg}
     alt=""
@@ -63,7 +63,7 @@ export function Navbar() {
     className="h-9 w-9 rounded-[10px] object-cover"
   />
   <span className="font-display text-[22px] font-extrabold tracking-tight text-[#0D0C1D]">
-    Certily
+    Certcia
   </span>
   <span className="hidden text-[9px] font-bold uppercase leading-tight tracking-[0.14em] text-[#5A5872] sm:block">
     Skill-based AI

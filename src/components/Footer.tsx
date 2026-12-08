@@ -51,7 +51,7 @@ export function Footer() {
         <div className="footer-grid">
           {/* Brand */}
           <div>
-            <Link to="/" aria-label="Certily home" className="inline-flex items-center gap-2.5">
+            <Link to="/" aria-label="Certcia home" className="inline-flex items-center gap-2.5">
               <img
                 src={logoImg}
                 alt=""
@@ -60,7 +60,7 @@ export function Footer() {
                 decoding="async"
                 className="h-9 w-9 rounded-[10px] object-cover"
               />
-              <span className="font-display text-[22px] font-extrabold">Certily</span>
+              <span className="font-display text-[22px] font-extrabold">Certcia</span>
             </Link>
             <p className="mt-4 max-w-xs text-[13px] leading-relaxed text-white/70">
               A skill-based AI and coding academy for every age. Live classes, real projects, certificates issued via
@@ -162,7 +162,7 @@ export function Footer() {
         </div>
 
         <div className="mt-10 flex flex-col gap-2 border-t border-white/10 pt-6 text-xs text-white/60 sm:flex-row sm:items-center sm:justify-between">
-          <p>© Certily. All rights reserved.</p>
+          <p>© Certcia. All rights reserved.</p>
           <p>Curriculum coverage mapping is not a formal equivalency claim.</p>
         </div>
       </div>

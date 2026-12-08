@@ -24,7 +24,7 @@ export function SkillsJourneySection() {
         </p>
 
         {/* scrolls sideways on small screens */}
-        <div className="mt-14 overflow-x-auto pb-2">
+        <div className="no-scrollbar mt-8 overflow-x-auto pb-2 pt-6">
           <div className="min-w-[860px]">
             <div className="flex items-end gap-3">
               {JOURNEY.map((j, i) => (
@@ -56,7 +56,7 @@ export function SkillsJourneySection() {
 
             {/* climbing arrow */}
             <div className="relative mt-3 h-1.5 rounded-full bg-[linear-gradient(90deg,#FF6B4A,#FDB92F,#14B8A6,#2F6BFF,#8B5CF6,#0F5C4A)]">
-              <span className="absolute -right-1 top-1/2 h-0 w-0 -translate-y-1/2 border-y-[7px] border-l-[12px] border-y-transparent border-l-[#0F5C4A]" />
+              <span className="absolute right-0 top-1/2 h-0 w-0 -translate-y-1/2 border-y-[7px] border-l-[12px] border-y-transparent border-l-[#0F5C4A]" />
             </div>
             <div className="mt-2 flex justify-between text-[11px] font-semibold text-[#5A5872]">
               <span>Nursery</span>

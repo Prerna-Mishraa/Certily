@@ -410,3 +410,13 @@
 }
 
 
+/* Hide the scrollbar but keep scrolling (used by the skills journey on small screens) */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+
