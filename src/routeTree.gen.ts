@@ -29,6 +29,7 @@ import { Route as NewsRouteImport } from './routes/news'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as SignupRouteImport } from './routes/signup'
 import { Route as TermsAndConditionsRouteImport } from './routes/terms-and-conditions'
+import { Route as AiCoursesAgeRouteImport } from './routes/ai-courses.$age'
 import { Route as CourseCourseIdRouteImport } from './routes/course.$courseId'
 import { Route as LearningIndexRouteImport } from './routes/learning.index'
 import { Route as LearningPathwayIdRouteImport } from './routes/learning.$pathwayId'
@@ -135,6 +136,11 @@ const TermsAndConditionsRoute = TermsAndConditionsRouteImport.update({
   path: '/terms-and-conditions',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AiCoursesAgeRoute = AiCoursesAgeRouteImport.update({
+  id: '/ai-courses/$age',
+  path: '/ai-courses/$age',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CourseCourseIdRoute = CourseCourseIdRouteImport.update({
   id: '/course/$courseId',
   path: '/course/$courseId',
@@ -182,6 +188,7 @@ export interface FileRoutesByFullPath {
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/signup': typeof SignupRoute
   '/terms-and-conditions': typeof TermsAndConditionsRoute
+  '/ai-courses/$age': typeof AiCoursesAgeRoute
   '/course/$courseId': typeof CourseCourseIdRoute
   '/learning/$pathwayId': typeof LearningPathwayIdRoute
   '/learning/select': typeof LearningSelectRoute
@@ -209,6 +216,7 @@ export interface FileRoutesByTo {
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/signup': typeof SignupRoute
   '/terms-and-conditions': typeof TermsAndConditionsRoute
+  '/ai-courses/$age': typeof AiCoursesAgeRoute
   '/course/$courseId': typeof CourseCourseIdRoute
   '/learning/$pathwayId': typeof LearningPathwayIdRoute
   '/learning/select': typeof LearningSelectRoute
@@ -237,6 +245,7 @@ export interface FileRoutesById {
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/signup': typeof SignupRoute
   '/terms-and-conditions': typeof TermsAndConditionsRoute
+  '/ai-courses/$age': typeof AiCoursesAgeRoute
   '/course/$courseId': typeof CourseCourseIdRoute
   '/learning/$pathwayId': typeof LearningPathwayIdRoute
   '/learning/select': typeof LearningSelectRoute
@@ -266,6 +275,7 @@ export interface FileRouteTypes {
     | '/privacy-policy'
     | '/signup'
     | '/terms-and-conditions'
+    | '/ai-courses/$age'
     | '/course/$courseId'
     | '/learning/$pathwayId'
     | '/learning/select'
@@ -293,6 +303,7 @@ export interface FileRouteTypes {
     | '/privacy-policy'
     | '/signup'
     | '/terms-and-conditions'
+    | '/ai-courses/$age'
     | '/course/$courseId'
     | '/learning/$pathwayId'
     | '/learning/select'
@@ -320,6 +331,7 @@ export interface FileRouteTypes {
     | '/privacy-policy'
     | '/signup'
     | '/terms-and-conditions'
+    | '/ai-courses/$age'
     | '/course/$courseId'
     | '/learning/$pathwayId'
     | '/learning/select'
@@ -348,6 +360,7 @@ export interface RootRouteChildren {
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   SignupRoute: typeof SignupRoute
   TermsAndConditionsRoute: typeof TermsAndConditionsRoute
+  AiCoursesAgeRoute: typeof AiCoursesAgeRoute
   CourseCourseIdRoute: typeof CourseCourseIdRoute
   LearningPathwayIdRoute: typeof LearningPathwayIdRoute
   LearningSelectRoute: typeof LearningSelectRoute
@@ -497,6 +510,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsAndConditionsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ai-courses/$age': {
+      id: '/ai-courses/$age'
+      path: '/ai-courses/$age'
+      fullPath: '/ai-courses/$age'
+      preLoaderRoute: typeof AiCoursesAgeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/course/$courseId': {
       id: '/course/$courseId'
       path: '/course/$courseId'
@@ -556,6 +576,7 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyPolicyRoute: PrivacyPolicyRoute,
   SignupRoute: SignupRoute,
   TermsAndConditionsRoute: TermsAndConditionsRoute,
+  AiCoursesAgeRoute: AiCoursesAgeRoute,
   CourseCourseIdRoute: CourseCourseIdRoute,
   LearningPathwayIdRoute: LearningPathwayIdRoute,
   LearningSelectRoute: LearningSelectRoute,

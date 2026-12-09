@@ -5,13 +5,13 @@ import { cn } from "@/lib/utils";
 import { useCart } from "@/lib/CartContext";
 import logoImg from "@/assets/certily/logo.png";
 
-const AGE_GROUPS = [
-  { label: "Pre-elementary", dot: "bg-[#FF6B4A]" },
-  { label: "Elementary", dot: "bg-[#FDB92F]" },
-  { label: "Middle School", dot: "bg-[#14B8A6]" },
-  { label: "High School", dot: "bg-[#2F6BFF]" },
-  { label: "College & Universities", dot: "bg-[#8B5CF6]" },
-  { label: "Professional", dot: "bg-[#0F5C4A]" },
+const AGE_GROUPS: { label: string; dot: string; to: any }[] = [
+  { label: "Pre-elementary", dot: "bg-[#FF6B4A]", to: "/ai-courses/pre-elementary" },
+  { label: "Elementary", dot: "bg-[#FDB92F]", to: "/learning" },
+  { label: "Middle School", dot: "bg-[#14B8A6]", to: "/learning" },
+  { label: "High School", dot: "bg-[#2F6BFF]", to: "/learning" },
+  { label: "College & Universities", dot: "bg-[#8B5CF6]", to: "/learning" },
+  { label: "Professional", dot: "bg-[#0F5C4A]", to: "/learning" },
 ];
 
 // Temporary mapping to existing routes. Change when the new pages exist.
@@ -89,7 +89,7 @@ export function Navbar() {
                 {AGE_GROUPS.map((g) => (
                   <Link
                     key={g.label}
-                    to="/learning"
+                    to={g.to}
                     className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-[#1C1D1F] hover:bg-[#F7F8FC]"
                   >
                     <span className={cn("h-2.5 w-2.5 rounded-full", g.dot)} />
@@ -161,7 +161,7 @@ export function Navbar() {
             {AGE_GROUPS.map((g) => (
               <Link
                 key={g.label}
-                to="/learning"
+                to={g.to}
                 className="flex items-center gap-2 rounded-lg px-2 py-2 text-sm font-medium hover:bg-[#F7F8FC]"
               >
                 <span className={cn("h-2 w-2 shrink-0 rounded-full", g.dot)} />

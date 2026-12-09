@@ -420,3 +420,21 @@
 }
 
 
+/* Age pages: row of skill tiles (1 column on phones, 2 on tablets, 5 on desktop) */
+.skill-tiles {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 40rem) {
+  .skill-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 64rem) {
+  .skill-tiles {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+

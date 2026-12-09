@@ -103,3 +103,55 @@ export const MAKES = [
   { badge: "Professional · P8", caption: "AI workflow & SOP", color: "#0F5C4A", text: "#FFFFFF" },
 ];
 
+
+export type AgePage = {
+  label: string;
+  range: string;
+  title: string;
+  body: string;
+  chips: string[];
+  certCard: { title: string; sub: string };
+  seoTitle: string;
+  seoDescription: string;
+};
+
+
+export const AGE_PAGES: Record<string, AgePage> = {
+  "pre-elementary": {
+    label: "Pre-elementary",
+    range: "Nursery–K-2",
+    title: "Playful coding and AI awareness for Nursery to K-2",
+    body: "Little learners start with stories, songs and patterns, long before any screen time is needed. Across five certifications they learn to give instructions, spot patterns, use devices kindly and safely, and notice where AI shows up in everyday life. Live facilitators lead every class, and AI awareness is taught without model training or child accounts.",
+    chips: ["Nursery–K-2", "5 certifications", "20 hours each", "6 weeks each", "100-hour pathway"],
+    certCard: { title: "5 skill certifications", sub: "P1 to P5 · 20 hours each" },
+    seoTitle: "Coding & AI Awareness for Nursery–K-2",
+    seoDescription:
+      "Playful, safe first steps in patterns, block coding, robotics and AI awareness. Five 20-hour certifications for the youngest learners.",
+  },
+};
+
+
+export type AgeSkills = {
+  title: string;
+  intro: string;
+  accent: string;
+  badgeText: string;
+  items: { code: string; title: string; body: string }[];
+};
+
+// Skill tiles for each age page (same slugs as AGE_PAGES).
+export const AGE_SKILLS: Record<string, AgeSkills> = {
+  "pre-elementary": {
+    title: "Five skills for Nursery–K-2",
+    intro: "One skill per certification. Each tile links to the full certification below.",
+    accent: "#FF7A59",
+    badgeText: "#3B1300",
+    items: [
+      { code: "P1", title: "Patterns & algorithms", body: "Build sequencing, patterns and instructions through play." },
+      { code: "P2", title: "Block coding", body: "Introduce screen-based coding through stories and animation." },
+      { code: "P3", title: "Digital safety", body: "Develop safe, kind and purposeful device use." },
+      { code: "P4", title: "Robotics & logic", body: "Use programmable toys or simulations to practise logic." },
+      { code: "P5", title: "AI awareness", body: "Introduce AI awareness without model training or child accounts." },
+    ],
+  },
+};
