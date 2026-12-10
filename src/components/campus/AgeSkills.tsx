@@ -18,7 +18,7 @@ function dropIn(name: string): string | undefined {
 }
 
 // Photos in the same order as the skills of each age page.
-const PHOTOS: Record<string, string[]> = {
+export const PHOTOS: Record<string, string[]> = {
   "pre-elementary": [
     pictureAlgorithm,
     dropIn("pre-p2-block-coding") ?? kidsTablets,

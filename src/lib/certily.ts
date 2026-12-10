@@ -155,3 +155,136 @@ export const AGE_SKILLS: Record<string, AgeSkills> = {
     ],
   },
 };
+
+
+export type AgeCert = {
+  code: string;
+  title: string;
+  purpose: string;
+  modules: string[];
+  outcomes?: string;
+  skills: string[];
+  evidence: string;
+  forWho: string;
+  prerequisites: string;
+};
+
+export type AgeCerts = {
+  eyebrow: string;
+  stage: string; // stage id used by the learning page
+  title: string;
+  intro: string;
+  hours: string;
+  time: string;
+  toPass: string;
+  accent: string;
+  ink: string;
+  tint: string;
+  line: string;
+  badgeText: string;
+  items: AgeCert[];
+  pathway: { eyebrow: string; title: string; body: string; button: string };
+};
+
+// Full certification cards for each age page (same slugs as AGE_PAGES).
+export const AGE_CERTS: Record<string, AgeCerts> = {
+  "pre-elementary": {
+    eyebrow: "Pre-elementary",
+    stage: "pre-elementary",
+    title: "All five Pre-elementary certifications, in full",
+    intro:
+      "Purpose, modules, skills, assessment evidence and prerequisites for each one. Every certification can be bought on its own and ends with its own certificate, issued via Certifier.",
+    hours: "20 h · 6 weeks",
+    time: "20 h: 14 live · 4 self-paced · 2 project",
+    toPass: "Rubric ≥ 70% + responsible-use check",
+    accent: "#FF7A59",
+    ink: "#C2410C",
+    tint: "#FFEDE8",
+    line: "#FFD9CC",
+    badgeText: "#3B1300",
+    items: [
+      {
+        code: "P1",
+        title: "Playful Algorithms and Patterns",
+        purpose: "Build sequencing, patterns and instructions through play.",
+        modules: [
+          "Stories, songs and patterns",
+          "Unplugged algorithms and sorting",
+          "Inputs, outputs and cause/effect",
+          "Team challenge and reflection",
+        ],
+        outcomes: "Sequence instructions; identify patterns; explain input/output; collaborate.",
+        skills: ["Early years reasoning", "Computational thinking", "Digital readiness"],
+        evidence: "Picture algorithm, sorting task, oral explanation.",
+        forWho: "Nursery–K-2",
+        prerequisites: "None",
+      },
+      {
+        code: "P2",
+        title: "Creative Coding with Blocks",
+        purpose: "Introduce screen-based coding through stories and animation.",
+        modules: [
+          "Sprites, scenes and events",
+          "Sequences and loops",
+          "Conditions, messages and debugging",
+          "Create and present a mini story/game",
+        ],
+        skills: ["Early programming", "Logic", "Creativity", "Communication"],
+        evidence: "Working block project, annotated sequence, show-and-tell.",
+        forWho: "K-1 to K-2",
+        prerequisites: "Basic device use",
+      },
+      {
+        code: "P3",
+        title: "Digital Safety and Smart Devices",
+        purpose: "Develop safe, kind and purposeful device use.",
+        modules: [
+          "Device parts and safe handling",
+          "Privacy, passwords and asking for help",
+          "Smart assistants, robots and human choice",
+          "Safety poster and role-play",
+        ],
+        skills: ["Digital citizenship", "Online safety", "Human agency"],
+        evidence: "Safe-use routine, role-play, poster.",
+        forWho: "Nursery–K-2",
+        prerequisites: "None",
+      },
+      {
+        code: "P4",
+        title: "Early Robotics and Logic",
+        purpose: "Use programmable toys or simulations to practise logic.",
+        modules: [
+          "Robot commands and routes",
+          "Sensors, movement and outputs",
+          "Loops and simple conditions",
+          "Obstacle-course challenge",
+        ],
+        skills: ["Inputs/outputs", "Algorithms", "Physical computing"],
+        evidence: "Robot route, explanation, observation.",
+        forWho: "K-2",
+        prerequisites: "P1 recommended",
+      },
+      {
+        code: "P5",
+        title: "AI Around Us: People, Pictures and Voices",
+        purpose: "Introduce AI awareness without model training or child accounts.",
+        modules: [
+          "Where children see AI",
+          "Pictures, voices and recommendations",
+          "What machines do well and badly",
+          "Human check and reflection",
+        ],
+        skills: ["Picture sort", "Oral explanation", "Teacher observation"],
+        evidence: "Sort examples into human/machine/robot; explain checking.",
+        forWho: "K-2",
+        prerequisites: "P1 recommended",
+      },
+    ],
+    pathway: {
+      eyebrow: "Full pathway",
+      title: "All five Pre-elementary certifications",
+      body: "100 hours, five certificates (each issued via Certifier) and a category completion badge.",
+      button: "See the pathway",
+    },
+  },
+};

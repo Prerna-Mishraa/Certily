@@ -438,3 +438,20 @@
 }
 
 
+/* Age pages: certification cards (1 column on phones, 2 on tablets, 3 on desktop) */
+.cert-cards {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 40rem) {
+  .cert-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 64rem) {
+  .cert-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+

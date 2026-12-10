@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { AgeHero } from "@/components/campus/AgeHero";
 import { AgeSkillsSection } from "@/components/campus/AgeSkills";
+import { AgeCertsSection } from "@/components/campus/AgeCerts";
 import { StatsBand } from "@/components/campus/StatsBand";
 import { AGE_PAGES } from "@/lib/certily";
 import { pageHead } from "@/lib/seo";
@@ -39,6 +40,7 @@ function AgeCoursesPage() {
       <AgeHero slug={age} />
       <StatsBand />
       <AgeSkillsSection slug={age} />
+      <AgeCertsSection slug={age} />
     </div>
   );
 }
