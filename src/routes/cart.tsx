@@ -167,7 +167,7 @@ function CartPage() {
                 </div>
 
                 <a
-                  href="https://lmsathena.com/login"
+                  href="https://certcia.lmsathena.com/"
                   className="w-full inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#5B4CF5] px-6 text-sm font-semibold text-white shadow-xs transition hover:bg-[#4A3BE8]"
                 >
                   <span>Proceed to Checkout</span>

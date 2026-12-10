@@ -169,7 +169,7 @@ function EventsPage() {
                     <span className="flex items-center gap-1.5"><MapPin className="h-3.5 w-3.5 text-[#5B4CF5]" />{featuredEvent.loc}</span>
                     <span className="flex items-center gap-1.5"><Users className="h-3.5 w-3.5 text-[#5B4CF5]" />{featuredEvent.seats.toLocaleString()} seats</span>
                   </div>
-                  <a href="https://lmsathena.com/login" target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#5B4CF5] px-6 py-2.5 text-sm font-bold text-white shadow-[0_8px_24px_-6px_rgba(91,76,245,0.40)] transition-all hover:bg-[#4A3BE8] hover:scale-[1.02]">
+                  <a href="https://certcia.lmsathena.com/" target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#5B4CF5] px-6 py-2.5 text-sm font-bold text-white shadow-[0_8px_24px_-6px_rgba(91,76,245,0.40)] transition-all hover:bg-[#4A3BE8] hover:scale-[1.02]">
                     Reserve your seat <ArrowRight className="h-3.5 w-3.5" />
                   </a>
                 </div>
@@ -194,7 +194,7 @@ function EventsPage() {
           <div className="grid gap-5 sm:grid-cols-2">
             {/* Featured spans full width */}
             <a
-              href="https://lmsathena.com/login"
+              href="https://certcia.lmsathena.com/"
               target="_blank"
               rel="noopener noreferrer"
               className="group col-span-full flex flex-col overflow-hidden rounded-2xl border border-[#E8EAF4] bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#5B4CF5]/20 hover:shadow-[0_24px_56px_-16px_rgba(91,76,245,0.14)] sm:flex-row"
@@ -225,7 +225,7 @@ function EventsPage() {
             {otherUpcoming.map((e) => (
               <a
                 key={e.title}
-                href="https://lmsathena.com/login"
+                href="https://certcia.lmsathena.com/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group flex flex-col overflow-hidden rounded-2xl border border-[#E8EAF4] bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#5B4CF5]/20 hover:shadow-[0_20px_48px_-16px_rgba(91,76,245,0.14)]"
@@ -268,7 +268,7 @@ function EventsPage() {
             {PAST.map((e) => (
               <a
                 key={e.title}
-                href="https://lmsathena.com/login"
+                href="https://certcia.lmsathena.com/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group flex flex-col overflow-hidden rounded-2xl border border-[#E8EAF4] bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#5B4CF5]/20 hover:shadow-[0_20px_48px_-16px_rgba(91,76,245,0.10)]"

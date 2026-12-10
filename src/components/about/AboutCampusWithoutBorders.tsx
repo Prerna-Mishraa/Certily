@@ -26,12 +26,13 @@ export function AboutCampusWithoutBorders() {
             what they build and help improve what comes next.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3 lg:mt-auto lg:pt-10">
-            <Link
-              to="/signup"
+            <a
+              href="#"
+              onClick={(e) => e.preventDefault()}
               className="inline-flex h-12 items-center rounded-full bg-[#5B4CF5] px-7 text-sm font-bold text-white shadow-[0_10px_24px_-10px_rgba(91,76,245,0.65)] transition-colors hover:bg-[#4A3BE0]"
             >
               Join the journey
-            </Link>
+            </a>
             <Link
               to="/learning"
               className="inline-flex h-12 items-center rounded-full border border-[#D8D6EE] bg-white px-6 text-sm font-semibold text-[#5A5872] transition-colors hover:border-[#5B4CF5]/40 hover:text-[#5B4CF5]"

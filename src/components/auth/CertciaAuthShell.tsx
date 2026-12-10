@@ -1,3 +1,4 @@
+/*
 import { Link, useNavigate } from "@tanstack/react-router";
 import { ArrowRight, Eye, EyeOff, Lock, Mail, User } from "lucide-react";
 import { useEffect, useState, type FormEvent } from "react";
@@ -336,3 +337,5 @@ function SignupForm({
     </div>
   );
 }
+
+*/

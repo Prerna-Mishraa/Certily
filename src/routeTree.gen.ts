@@ -24,10 +24,8 @@ import { Route as EventsRouteImport } from './routes/events'
 import { Route as FaqsRouteImport } from './routes/faqs'
 import { Route as ForEnterprisesRouteImport } from './routes/for-enterprises'
 import { Route as LifeInCertciaRouteImport } from './routes/life-in-certcia'
-import { Route as LoginRouteImport } from './routes/login'
 import { Route as NewsRouteImport } from './routes/news'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
-import { Route as SignupRouteImport } from './routes/signup'
 import { Route as TermsAndConditionsRouteImport } from './routes/terms-and-conditions'
 import { Route as CourseCourseIdRouteImport } from './routes/course.$courseId'
 import { Route as LearningIndexRouteImport } from './routes/learning.index'
@@ -110,11 +108,6 @@ const LifeInCertciaRoute = LifeInCertciaRouteImport.update({
   path: '/life-in-certcia',
   getParentRoute: () => rootRouteImport,
 } as any)
-const LoginRoute = LoginRouteImport.update({
-  id: '/login',
-  path: '/login',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const NewsRoute = NewsRouteImport.update({
   id: '/news',
   path: '/news',
@@ -123,11 +116,6 @@ const NewsRoute = NewsRouteImport.update({
 const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
   id: '/privacy-policy',
   path: '/privacy-policy',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SignupRoute = SignupRouteImport.update({
-  id: '/signup',
-  path: '/signup',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TermsAndConditionsRoute = TermsAndConditionsRouteImport.update({
@@ -177,10 +165,8 @@ export interface FileRoutesByFullPath {
   '/faqs': typeof FaqsRoute
   '/for-enterprises': typeof ForEnterprisesRoute
   '/life-in-certcia': typeof LifeInCertciaRoute
-  '/login': typeof LoginRoute
   '/news': typeof NewsRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
-  '/signup': typeof SignupRoute
   '/terms-and-conditions': typeof TermsAndConditionsRoute
   '/course/$courseId': typeof CourseCourseIdRoute
   '/learning/$pathwayId': typeof LearningPathwayIdRoute
@@ -204,10 +190,8 @@ export interface FileRoutesByTo {
   '/faqs': typeof FaqsRoute
   '/for-enterprises': typeof ForEnterprisesRoute
   '/life-in-certcia': typeof LifeInCertciaRoute
-  '/login': typeof LoginRoute
   '/news': typeof NewsRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
-  '/signup': typeof SignupRoute
   '/terms-and-conditions': typeof TermsAndConditionsRoute
   '/course/$courseId': typeof CourseCourseIdRoute
   '/learning/$pathwayId': typeof LearningPathwayIdRoute
@@ -232,10 +216,8 @@ export interface FileRoutesById {
   '/faqs': typeof FaqsRoute
   '/for-enterprises': typeof ForEnterprisesRoute
   '/life-in-certcia': typeof LifeInCertciaRoute
-  '/login': typeof LoginRoute
   '/news': typeof NewsRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
-  '/signup': typeof SignupRoute
   '/terms-and-conditions': typeof TermsAndConditionsRoute
   '/course/$courseId': typeof CourseCourseIdRoute
   '/learning/$pathwayId': typeof LearningPathwayIdRoute
@@ -261,10 +243,8 @@ export interface FileRouteTypes {
     | '/faqs'
     | '/for-enterprises'
     | '/life-in-certcia'
-    | '/login'
     | '/news'
     | '/privacy-policy'
-    | '/signup'
     | '/terms-and-conditions'
     | '/course/$courseId'
     | '/learning/$pathwayId'
@@ -288,10 +268,8 @@ export interface FileRouteTypes {
     | '/faqs'
     | '/for-enterprises'
     | '/life-in-certcia'
-    | '/login'
     | '/news'
     | '/privacy-policy'
-    | '/signup'
     | '/terms-and-conditions'
     | '/course/$courseId'
     | '/learning/$pathwayId'
@@ -315,10 +293,8 @@ export interface FileRouteTypes {
     | '/faqs'
     | '/for-enterprises'
     | '/life-in-certcia'
-    | '/login'
     | '/news'
     | '/privacy-policy'
-    | '/signup'
     | '/terms-and-conditions'
     | '/course/$courseId'
     | '/learning/$pathwayId'
@@ -343,10 +319,8 @@ export interface RootRouteChildren {
   FaqsRoute: typeof FaqsRoute
   ForEnterprisesRoute: typeof ForEnterprisesRoute
   LifeInCertciaRoute: typeof LifeInCertciaRoute
-  LoginRoute: typeof LoginRoute
   NewsRoute: typeof NewsRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
-  SignupRoute: typeof SignupRoute
   TermsAndConditionsRoute: typeof TermsAndConditionsRoute
   CourseCourseIdRoute: typeof CourseCourseIdRoute
   LearningPathwayIdRoute: typeof LearningPathwayIdRoute
@@ -462,13 +436,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LifeInCertciaRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/login': {
-      id: '/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof LoginRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/news': {
       id: '/news'
       path: '/news'
@@ -481,13 +448,6 @@ declare module '@tanstack/react-router' {
       path: '/privacy-policy'
       fullPath: '/privacy-policy'
       preLoaderRoute: typeof PrivacyPolicyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/signup': {
-      id: '/signup'
-      path: '/signup'
-      fullPath: '/signup'
-      preLoaderRoute: typeof SignupRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/terms-and-conditions': {
@@ -551,10 +511,8 @@ const rootRouteChildren: RootRouteChildren = {
   FaqsRoute: FaqsRoute,
   ForEnterprisesRoute: ForEnterprisesRoute,
   LifeInCertciaRoute: LifeInCertciaRoute,
-  LoginRoute: LoginRoute,
   NewsRoute: NewsRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
-  SignupRoute: SignupRoute,
   TermsAndConditionsRoute: TermsAndConditionsRoute,
   CourseCourseIdRoute: CourseCourseIdRoute,
   LearningPathwayIdRoute: LearningPathwayIdRoute,

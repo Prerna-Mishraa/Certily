@@ -255,7 +255,7 @@ function PageLayout({
           {/* CTA */}
           <div className="mt-8">
             <a
-              href="https://lmsathena.com/login"
+              href="https://certcia.lmsathena.com/"
               target="_blank"
               rel="noopener noreferrer"
               className="group inline-flex h-12 items-center gap-2.5 rounded-full px-8 text-sm font-bold text-white transition-all hover:scale-[1.03] active:scale-[0.98]"
