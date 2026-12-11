@@ -9,9 +9,11 @@ const robotFiles = import.meta.glob("@/assets/certily/tutor-robot.{png,webp}", {
 }) as Record<string, string>;
 const robotSrc = Object.values(robotFiles)[0];
 
-const FAQS: { q: string; a: ReactNode }[] = [
+export type FaqItem = { q: string; a: ReactNode; tbc?: boolean };
+
+const FAQS: FaqItem[] = [
   {
-    q: "What is Certily?",
+    q: "What is Certcia?",
     a: "A skill-based AI and coding academy for six age groups (Pre-elementary, Elementary, Middle School, High School, College & Universities and Professional), with 30 certifications in total.",
   },
   {
@@ -24,14 +26,8 @@ const FAQS: { q: string; a: ReactNode }[] = [
   },
   {
     q: "What is the Personalised Tutor?",
-    a: (
-      <>
-        Personalised guidance and support that adapts to each learner’s pace. Format and access details:{" "}
-        <span className="ml-1 rounded border border-[#F2CF5B] bg-[#FFF3C4] px-1.5 py-0.5 text-[9px] font-bold text-[#7A5A00]">
-          TBC
-        </span>
-      </>
-    ),
+    a: "Personalised guidance and support that adapts to each learner’s pace. Format and access details:",
+    tbc: true,
   },
   {
     q: "Do we have to buy a full pathway?",
@@ -39,9 +35,23 @@ const FAQS: { q: string; a: ReactNode }[] = [
   },
 ];
 
-export function FaqSection() {
+function TbcChip() {
+  return (
+    <span className="ml-1 rounded border border-[#F2CF5B] bg-[#FFF3C4] px-1.5 py-0.5 text-[9px] font-bold text-[#7A5A00]">
+      TBC
+    </span>
+  );
+}
+
+export function FaqSection({
+  title = "Questions parents ask first",
+  faqs = FAQS,
+}: {
+  title?: string;
+  faqs?: FaqItem[];
+}) {
   // all questions start open, as in the design
-  const [open, setOpen] = useState<number[]>(FAQS.map((_, i) => i));
+  const [open, setOpen] = useState<number[]>(faqs.map((_, i) => i));
   const toggle = (i: number) =>
     setOpen((cur) => (cur.includes(i) ? cur.filter((n) => n !== i) : [...cur, i]));
 
@@ -51,7 +61,7 @@ export function FaqSection() {
         <div>
           <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#4F3BE0]">FAQ</p>
           <h2 className="mt-3 max-w-xs font-display text-3xl font-extrabold leading-tight tracking-tight text-[#0D0C1D] sm:text-4xl">
-            Questions parents ask first
+            {title}
           </h2>
           {robotSrc && (
             <img
@@ -66,7 +76,7 @@ export function FaqSection() {
         </div>
 
         <div className="space-y-3">
-          {FAQS.map((f, i) => {
+          {faqs.map((f, i) => {
             const isOpen = open.includes(i);
             return (
               <div
@@ -87,7 +97,12 @@ export function FaqSection() {
                     <Plus className="h-3.5 w-3.5 shrink-0 text-[#5A5872]" />
                   )}
                 </button>
-                {isOpen && <div className="px-4 pb-3.5 text-xs leading-relaxed text-[#5A5872]">{f.a}</div>}
+                {isOpen && (
+                  <div className="px-4 pb-3.5 text-xs leading-relaxed text-[#5A5872]">
+                    {f.a}
+                    {f.tbc && <TbcChip />}
+                  </div>
+                )}
               </div>
             );
           })}

@@ -455,3 +455,14 @@
   }
 }
 
+
+/* Hours section rows (photo cards row and text row share the same columns) */
+.hours-row {
+  display: grid;
+  gap: 1rem;
+}
+@media (min-width: 64rem) {
+  .hours-row {
+    grid-template-columns: 1.4fr 1fr 1fr;
+  }
+}

@@ -3,8 +3,12 @@ import { useEffect } from "react";
 import { AgeHero } from "@/components/campus/AgeHero";
 import { AgeSkillsSection } from "@/components/campus/AgeSkills";
 import { AgeCertsSection } from "@/components/campus/AgeCerts";
+import { AgeOrderSection, AgeOutcomeSection } from "@/components/campus/AgeJourney";
+import { HoursSection } from "@/components/campus/HoursSection";
+import { FaqSection } from "@/components/campus/FaqSection";
+import { CtaBanner } from "@/components/campus/CtaBanner";
 import { StatsBand } from "@/components/campus/StatsBand";
-import { AGE_PAGES } from "@/lib/certily";
+import { AGE_EXTRAS, AGE_PAGES } from "@/lib/certily";
 import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/ai-courses/$age")({
@@ -34,6 +38,7 @@ function AgeCoursesPage() {
   }, [known, navigate]);
 
   if (!known) return null;
+  const extras = AGE_EXTRAS[age];
 
   return (
     <div className="overflow-x-hidden bg-white">
@@ -41,6 +46,20 @@ function AgeCoursesPage() {
       <StatsBand />
       <AgeSkillsSection slug={age} />
       <AgeCertsSection slug={age} />
+      <AgeOrderSection slug={age} />
+      <AgeOutcomeSection slug={age} />
+      {extras && (
+        <>
+          <HoursSection
+            kicker="How each certification runs"
+            title={extras.hoursTitle}
+            bg="#FFFFFF"
+            showNotice
+          />
+          <FaqSection title={extras.faqTitle} faqs={extras.faqs} />
+          <CtaBanner {...extras.next} />
+        </>
+      )}
     </div>
   );
 }

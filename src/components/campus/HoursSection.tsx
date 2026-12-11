@@ -37,19 +37,27 @@ const BLOCKS = [
   },
 ];
 
-const COLUMNS = "lg:grid-cols-[1.4fr_1fr_1fr]";
-
-export function HoursSection() {
+export function HoursSection({
+  kicker = "Inside every certification",
+  title = "20 hours, one clear structure",
+  bg = "#F5F3FF",
+  showNotice = false,
+}: {
+  kicker?: string;
+  title?: string;
+  bg?: string;
+  showNotice?: boolean;
+}) {
   return (
-    <section className="bg-white py-16 sm:py-20">
+    <section className="py-16 sm:py-20" style={{ backgroundColor: bg }}>
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#4F3BE0]">Inside every certification</p>
-        <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-[#0D0C1D] sm:text-4xl">
-          20 hours, one clear structure
+        <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#4F3BE0]">{kicker}</p>
+        <h2 className="mt-3 max-w-2xl font-display text-3xl font-extrabold tracking-tight text-[#0D0C1D] sm:text-4xl">
+          {title}
         </h2>
 
         {/* photo cards */}
-        <div className={`mt-9 grid gap-4 ${COLUMNS}`}>
+        <div className="hours-row mt-9">
           {BLOCKS.map((b) => (
             <article
               key={b.title}
@@ -61,7 +69,8 @@ export function HoursSection() {
                 alt=""
                 loading="lazy"
                 decoding="async"
-                className="aspect-[2.3/1] w-full object-cover"
+                className="w-full object-cover"
+                style={{ aspectRatio: "2.3 / 1" }}
               />
               <div className="px-4 pb-4 pt-3">
                 <p className="font-display text-[15px] font-bold text-[#0D0C1D]">{b.title}</p>
@@ -90,7 +99,7 @@ export function HoursSection() {
         </div>
 
         {/* explanations, aligned with the cards */}
-        <div className={`mt-4 grid gap-4 ${COLUMNS}`}>
+        <div className="hours-row mt-4">
           {BLOCKS.map((b) => (
             <div key={b.heading}>
               <p className="text-[13px] font-bold text-[#0D0C1D]">{b.heading}</p>
@@ -98,6 +107,22 @@ export function HoursSection() {
             </div>
           ))}
         </div>
+
+        {showNotice && (
+          <div className="mt-8 flex gap-3 rounded-xl border border-[#F2D272] bg-[#FFF6D6] p-4">
+            <span
+              aria-hidden
+              className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#FDB92F] text-sm font-extrabold text-white"
+            >
+              !
+            </span>
+            <p className="text-xs leading-relaxed text-[#6B5300]">
+              <strong className="font-bold text-[#3B2A00]">Coverage mapping, not a formal equivalency claim.</strong>{" "}
+              This is a common-core coverage matrix. Local board examinations remain outside the Certcia certificate
+              unless separately approved.
+            </p>
+          </div>
+        )}
       </div>
     </section>
   );

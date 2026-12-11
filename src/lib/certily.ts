@@ -288,3 +288,53 @@ export const AGE_CERTS: Record<string, AgeCerts> = {
     },
   },
 };
+
+
+export type AgeExtras = {
+  hoursTitle: string;
+  faqTitle: string;
+  faqs: { q: string; a: string; tbc?: boolean }[];
+  next: {
+    title: string;
+    body: string;
+    primary: { label: string; to: string; search?: Record<string, string>; hash?: string };
+    secondary: { label: string; to: string };
+  };
+};
+
+// Hours strip title, FAQ and "next step" banner for each age page.
+export const AGE_EXTRAS: Record<string, AgeExtras> = {
+  "pre-elementary": {
+    hoursTitle: "About 3¼ hours a week, plus your Personalised Tutor",
+    faqTitle: "Pre-elementary questions",
+    faqs: [
+      {
+        q: "Can we take just one Pre-elementary certification?",
+        a: "Yes. Each one can be completed on its own, with its own outcome, artefact and certificate issued via Certifier.",
+      },
+      {
+        q: "Which certification should we start with?",
+        a: "The recommended order is P1 → choose P2/P3 → choose P4/P5. Prerequisites are listed on every certification card above.",
+      },
+      {
+        q: "How much time does it take each week?",
+        a: "Three 45-minute live classes a week for six weeks, plus about 40 minutes of self-paced work and a 30-minute milestone clinic in Week 3.",
+      },
+      {
+        q: "How is it assessed?",
+        a: "A common rubric: understanding 25%, application 30%, responsible practice 20%, communication 15%, reflection 10%. The pass mark is 70% plus a responsible-use check.",
+      },
+      {
+        q: "Is there a Personalised Tutor?",
+        a: "Yes: personalised guidance and support that adapts to each learner’s pace. Format and access details:",
+        tbc: true,
+      },
+    ],
+    next: {
+      title: "Ready for Elementary next?",
+      body: "When a learner outgrows Pre-elementary, the Elementary certifications are the next step up.",
+      primary: { label: "Explore Elementary", to: "/learning", search: { stage: "elementary" }, hash: "courses-section" },
+      secondary: { label: "Talk to an advisor", to: "/contact" },
+    },
+  },
+};
