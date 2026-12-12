@@ -338,3 +338,20 @@ export const AGE_EXTRAS: Record<string, AgeExtras> = {
     },
   },
 };
+<<<<<<< Updated upstream
+=======
+
+
+// Elementary age page (/ai-courses/elementary)
+AGE_PAGES["elementary"] = {
+  label: "Elementary",
+  range: "Grades 3–5",
+  title: "Coding and AI classes for kids in Grades 3–5",
+  body: "Children in Grades 3–5 move from following instructions to designing their own. They code stories and games, investigate real data, build sensor-driven inventions, train a no-code AI model and learn to check what generative AI tells them. Every certification ends with a project they present.",
+  chips: ["Grades 3–5", "5 certifications", "20 hours each", "6 weeks each", "100-hour pathway"],
+  certCard: { title: "5 skill certifications", sub: "E1 to E5 · 20 hours each" },
+  seoTitle: "Coding & AI Classes for Kids, Grades 3–5",
+  seoDescription:
+    "Live coding, data, robotics and AI classes for Grades 3–5. Build games and sensor projects, learn to check generative AI, and earn certificates.",
+};
+>>>>>>> Stashed changes

@@ -1,26 +1,68 @@
 import { Link } from "@tanstack/react-router";
+<<<<<<< Updated upstream
 import { Award, Sparkles } from "lucide-react";
+=======
+import { Award, Code, Sparkles } from "lucide-react";
+>>>>>>> Stashed changes
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { AGE_PAGES } from "@/lib/certily";
 import kidsFloor from "@/assets/certily/hero-kids-floor.png";
 import kidsTablets from "@/assets/certily/step-1-choose.png";
 import pictureAlgorithm from "@/assets/certily/make-picture-algorithm.png";
+<<<<<<< Updated upstream
+=======
+import dataStory from "@/assets/certily/make-data-story.png";
+import teensRobot from "@/assets/certily/hero-teens-robot.png";
+
+// Drop-in photos for Elementary: add el-hero-robot and el-hero-data (.png, .webp or .jpg)
+// to src/assets/certily/ and they replace the stand-ins automatically.
+const dropIns = import.meta.glob("@/assets/certily/el-hero-*.{png,webp,jpg}", {
+  eager: true,
+  import: "default",
+}) as Record<string, string>;
+function dropIn(name: string): string | undefined {
+  const key = Object.keys(dropIns).find((k) => k.includes(`/${name}.`));
+  return key ? dropIns[key] : undefined;
+}
+>>>>>>> Stashed changes
 
 // Photos for each age page: main, small top-right, small bottom-left.
 const IMAGES: Record<string, { main: string; topRight: string; bottomLeft: string }> = {
   "pre-elementary": { main: kidsFloor, topRight: kidsTablets, bottomLeft: pictureAlgorithm },
+<<<<<<< Updated upstream
+=======
+  elementary: {
+    main: kidsTablets,
+    topRight: dropIn("el-hero-robot") ?? teensRobot,
+    bottomLeft: dropIn("el-hero-data") ?? dataStory,
+  },
+};
+
+// Icon and colours of the floating certification card for each age page.
+const STYLES: Record<string, { icon: ReactNode; iconColor: string; glow: string }> = {
+  "pre-elementary": { icon: <Sparkles className="h-5 w-5" />, iconColor: "#C2410C", glow: "rgba(255,122,89,0.15)" },
+  elementary: { icon: <Code className="h-5 w-5" />, iconColor: "#B45309", glow: "rgba(253,185,47,0.22)" },
+>>>>>>> Stashed changes
 };
 
 function FloatCard({
   icon,
+<<<<<<< Updated upstream
   iconBg,
+=======
+  iconColor,
+>>>>>>> Stashed changes
   title,
   subtitle,
   className,
 }: {
   icon: ReactNode;
+<<<<<<< Updated upstream
   iconBg: string;
+=======
+  iconColor: string;
+>>>>>>> Stashed changes
   title: string;
   subtitle: string;
   className?: string;
@@ -32,7 +74,14 @@ function FloatCard({
         className,
       )}
     >
+<<<<<<< Updated upstream
       <span className={cn("flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-white sm:h-10 sm:w-10", iconBg)}>
+=======
+      <span
+        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-white sm:h-10 sm:w-10"
+        style={{ backgroundColor: iconColor }}
+      >
+>>>>>>> Stashed changes
         {icon}
       </span>
       <span className="leading-tight">
@@ -46,11 +95,23 @@ function FloatCard({
 export function AgeHero({ slug }: { slug: string }) {
   const page = AGE_PAGES[slug];
   const images = IMAGES[slug];
+<<<<<<< Updated upstream
   if (!page || !images) return null;
 
   return (
     <section className="relative overflow-hidden bg-white pb-16 pt-24 sm:pt-28 lg:pb-24 lg:pt-28">
       <div className="pointer-events-none absolute -right-24 top-10 h-96 w-96 rounded-full bg-[#FF7A59]/15 blur-3xl" />
+=======
+  const style = STYLES[slug];
+  if (!page || !images || !style) return null;
+
+  return (
+    <section className="relative overflow-hidden bg-white pb-16 pt-24 sm:pt-28 lg:pb-24 lg:pt-28">
+      <div
+        className="pointer-events-none absolute -right-24 top-10 h-96 w-96 rounded-full blur-3xl"
+        style={{ backgroundColor: style.glow }}
+      />
+>>>>>>> Stashed changes
       <div className="pointer-events-none absolute -bottom-24 -left-24 h-96 w-96 rounded-full bg-[#FDB92F]/15 blur-3xl" />
 
       <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:gap-8">
@@ -139,14 +200,23 @@ export function AgeHero({ slug }: { slug: string }) {
 
           <FloatCard
             className="left-[-3%] top-[12%]"
+<<<<<<< Updated upstream
             iconBg="bg-[#C2410C]"
             icon={<Sparkles className="h-5 w-5" />}
+=======
+            iconColor={style.iconColor}
+            icon={style.icon}
+>>>>>>> Stashed changes
             title={page.certCard.title}
             subtitle={page.certCard.sub}
           />
           <FloatCard
             className="bottom-[14%] right-[-2%]"
+<<<<<<< Updated upstream
             iconBg="bg-[#7C3AED]"
+=======
+            iconColor="#7C3AED"
+>>>>>>> Stashed changes
             icon={<Award className="h-5 w-5" />}
             title="Certificate via Certifier"
             subtitle="One for each certification"

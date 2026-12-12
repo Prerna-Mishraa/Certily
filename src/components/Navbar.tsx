@@ -7,7 +7,11 @@ import logoImg from "@/assets/certily/logo.png";
 
 const AGE_GROUPS: { label: string; dot: string; to: any }[] = [
   { label: "Pre-elementary", dot: "bg-[#FF6B4A]", to: "/ai-courses/pre-elementary" },
+<<<<<<< Updated upstream
   { label: "Elementary", dot: "bg-[#FDB92F]", to: "/learning" },
+=======
+  { label: "Elementary", dot: "bg-[#FDB92F]", to: "/ai-courses/elementary" },
+>>>>>>> Stashed changes
   { label: "Middle School", dot: "bg-[#14B8A6]", to: "/learning" },
   { label: "High School", dot: "bg-[#2F6BFF]", to: "/learning" },
   { label: "College & Universities", dot: "bg-[#8B5CF6]", to: "/learning" },
