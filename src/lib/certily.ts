@@ -136,6 +136,7 @@ export type AgeSkills = {
   intro: string;
   accent: string;
   badgeText: string;
+  ink?: string;
   items: { code: string; title: string; body: string }[];
 };
 
@@ -351,4 +352,21 @@ AGE_PAGES["elementary"] = {
   seoTitle: "Coding & AI Classes for Kids, Grades 3–5",
   seoDescription:
     "Live coding, data, robotics and AI classes for Grades 3–5. Build games and sensor projects, learn to check generative AI, and earn certificates.",
+};
+
+
+// Elementary skill tiles
+AGE_SKILLS["elementary"] = {
+  title: "Five skills for Grades 3–5",
+  intro: "One skill per certification. Each tile links to the full certification below.",
+  accent: "#FDB92F",
+  badgeText: "#3B2A00",
+  ink: "#9A5B00",
+  items: [
+    { code: "E1", title: "Coding games & stories", body: "Strengthen block coding and computational thinking." },
+    { code: "E2", title: "Data & digital citizenship", body: "Build data literacy, privacy and source-checking habits." },
+    { code: "E3", title: "Robotics & sensors", body: "Apply coding to physical systems and engineering design." },
+    { code: "E4", title: "How machines learn", body: "Explain data, patterns, predictions and model limitations." },
+    { code: "E5", title: "Responsible GenAI", body: "Use generative tools critically, safely and creatively." },
+  ],
 };
