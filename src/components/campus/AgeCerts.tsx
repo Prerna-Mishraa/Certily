@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { AGE_CERTS } from "@/lib/certily";
 import { PHOTOS } from "@/components/campus/AgeSkills";
 import fallbackPathway from "@/assets/certily/hero-teens-robot.png";
+import liveClass from "@/assets/certily/step-2-learn-live.png"; 
 
 // Drop-in photo for the pathway card: add pre-pathway (.png, .webp or .jpg) to src/assets/certily/.
 const pathwayFiles = import.meta.glob("@/assets/certily/pre-pathway.{png,webp,jpg}", {
@@ -12,6 +13,7 @@ const pathwayFiles = import.meta.glob("@/assets/certily/pre-pathway.{png,webp,jp
 }) as Record<string, string>;
 const PATHWAY_PHOTOS: Record<string, string> = {
   "pre-elementary": Object.values(pathwayFiles)[0] ?? fallbackPathway,
+    elementary: liveClass,
 };
 
 function Label({ children }: { children: ReactNode }) {
@@ -28,7 +30,7 @@ export function AgeCertsSection({ slug }: { slug: string }) {
   return (
     <section className="bg-[#F5F3FF] py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#C2410C]">The certifications</p>
+        <p className="text-[11px] font-bold uppercase tracking-[0.18em]" style={{ color: data.ink }}>The certifications</p>
         <h2 className="mt-3 max-w-2xl font-display text-3xl font-extrabold leading-tight tracking-tight text-[#0D0C1D] sm:text-4xl">
           {data.title}
         </h2>
@@ -151,7 +153,7 @@ export function AgeCertsSection({ slug }: { slug: string }) {
           {/* Full pathway card */}
           <article
             className="flex flex-col overflow-hidden rounded-2xl"
-            style={{ backgroundColor: "#FFF1EB", border: `1px solid ${data.line}` }}
+            style={{ backgroundColor: data.pathwayBg ?? "#FFF1EB", border: `1px solid ${data.line}` }}
           >
             <img
               src={PATHWAY_PHOTOS[slug]}

@@ -136,6 +136,7 @@ export type AgeSkills = {
   intro: string;
   accent: string;
   badgeText: string;
+  ink?: string;
   items: { code: string; title: string; body: string }[];
 };
 
@@ -182,6 +183,7 @@ export type AgeCerts = {
   tint: string;
   line: string;
   badgeText: string;
+  pathwayBg?: string;
   items: AgeCert[];
   pathway: { eyebrow: string; title: string; body: string; button: string };
 };
@@ -336,5 +338,138 @@ export const AGE_EXTRAS: Record<string, AgeExtras> = {
       primary: { label: "Explore Elementary", to: "/learning", search: { stage: "elementary" }, hash: "courses-section" },
       secondary: { label: "Talk to an advisor", to: "/contact" },
     },
+  },
+};
+
+
+// Elementary age page (/ai-courses/elementary)
+AGE_PAGES["elementary"] = {
+  label: "Elementary",
+  range: "Grades 3–5",
+  title: "Coding and AI classes for kids in Grades 3–5",
+  body: "Children in Grades 3–5 move from following instructions to designing their own. They code stories and games, investigate real data, build sensor-driven inventions, train a no-code AI model and learn to check what generative AI tells them. Every certification ends with a project they present.",
+  chips: ["Grades 3–5", "5 certifications", "20 hours each", "6 weeks each", "100-hour pathway"],
+  certCard: { title: "5 skill certifications", sub: "E1 to E5 · 20 hours each" },
+  seoTitle: "Coding & AI Classes for Kids, Grades 3–5",
+  seoDescription:
+    "Live coding, data, robotics and AI classes for Grades 3–5. Build games and sensor projects, learn to check generative AI, and earn certificates.",
+};
+
+
+// Elementary skill tiles
+AGE_SKILLS["elementary"] = {
+  title: "Five skills for Grades 3–5",
+  intro: "One skill per certification. Each tile links to the full certification below.",
+  accent: "#FDB92F",
+  badgeText: "#3B2A00",
+  ink: "#9A5B00",
+  items: [
+    { code: "E1", title: "Coding games & stories", body: "Strengthen block coding and computational thinking." },
+    { code: "E2", title: "Data & digital citizenship", body: "Build data literacy, privacy and source-checking habits." },
+    { code: "E3", title: "Robotics & sensors", body: "Apply coding to physical systems and engineering design." },
+    { code: "E4", title: "How machines learn", body: "Explain data, patterns, predictions and model limitations." },
+    { code: "E5", title: "Responsible GenAI", body: "Use generative tools critically, safely and creatively." },
+  ],
+};
+
+
+// Elementary certification cards
+AGE_CERTS["elementary"] = {
+  eyebrow: "Elementary",
+  stage: "elementary",
+  title: "All five Elementary certifications, in full",
+  intro:
+    "Purpose, modules, skills, assessment evidence and prerequisites for each one. Every certification can be bought on its own and ends with its own certificate, issued via Certifier.",
+  hours: "20 h · 6 weeks",
+  time: "20 h: 14 live · 4 self-paced · 2 project",
+  toPass: "Rubric ≥ 70% + responsible-use check",
+  accent: "#FDB92F",
+  ink: "#9A5B00",
+  tint: "#FFF4D6",
+  line: "#F6E2A8",
+  badgeText: "#3B2A00",
+  pathwayBg: "#FFF8E1",
+  items: [
+    {
+      code: "E1",
+      title: "Coding Stories, Games and Animations",
+      purpose: "Strengthen block coding and computational thinking.",
+      modules: [
+        "Events, loops and variables",
+        "Conditions, messages and functions",
+        "Debugging and user feedback",
+        "Original game/story project",
+      ],
+      skills: ["Programming", "Algorithms", "Decomposition", "Creativity"],
+      evidence: "Working program, algorithm, debugging log.",
+      forWho: "Grades 3–5",
+      prerequisites: "P2 or equivalent",
+    },
+    {
+      code: "E2",
+      title: "Data Detectives and Digital Citizenship",
+      purpose: "Build data literacy, privacy and source-checking habits.",
+      modules: [
+        "Data types and collection",
+        "Sorting, charts and patterns",
+        "Privacy, consent and misinformation",
+        "Team investigation and presentation",
+      ],
+      skills: ["Data literacy", "Safety", "Communication", "Responsible technology"],
+      evidence: "Dataset, chart, source-check and privacy pledge.",
+      forWho: "Grades 3–5",
+      prerequisites: "Basic spreadsheet or coding",
+    },
+    {
+      code: "E3",
+      title: "Young Inventors: Robotics and Sensors",
+      purpose: "Apply coding to physical systems and engineering design.",
+      modules: [
+        "Circuits, sensors and actuators",
+        "Control logic and decision rules",
+        "Design, build and test",
+        "Prototype challenge and reflection",
+      ],
+      skills: ["Physical computing", "Design thinking", "Systems"],
+      evidence: "Prototype/simulator, system diagram, test table.",
+      forWho: "Grades 3–5",
+      prerequisites: "E1 recommended",
+    },
+    {
+      code: "E4",
+      title: "AI Explorers: Learning from Data",
+      purpose: "Explain data, patterns, predictions and model limitations.",
+      modules: [
+        "Examples of classification",
+        "Training examples and labels",
+        "Predictions, errors and fairness",
+        "No-code model experiment",
+      ],
+      skills: ["AI/ML learning", "Representation", "Data", "Societal impact"],
+      evidence: "Model experiment, error log, concept map.",
+      forWho: "Grades 3–5",
+      prerequisites: "E2 recommended",
+    },
+    {
+      code: "E5",
+      title: "Responsible Generative AI for Learners",
+      purpose: "Use generative tools critically, safely and creatively.",
+      modules: [
+        "Prompts and generated patterns",
+        "Checking and hallucinations",
+        "Attribution, privacy and inclusion",
+        "Human-reviewed creative artefact",
+      ],
+      skills: ["AI literacy", "Media literacy", "Ethics", "Human-centred design"],
+      evidence: "Prompt journal, verification checklist, final artefact.",
+      forWho: "Grades 4–5",
+      prerequisites: "E2 recommended; teacher mediated",
+    },
+  ],
+  pathway: {
+    eyebrow: "Full pathway",
+    title: "All five Elementary certifications",
+    body: "100 hours, five certificates (each issued via Certifier) and a category completion badge.",
+    button: "See the pathway",
   },
 };
